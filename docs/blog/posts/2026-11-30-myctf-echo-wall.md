@@ -171,6 +171,8 @@ for i, name in enumerate(subs):
 
 `popen` 也是黑名单词，所以要拆成 `'po'~'pen'`；命令里如果带 `flag`，同样要拆成 `'cat /fl'~'ag'`。
 
+**注意：上面两行为了看清结构，`__class__`、`__mro__`、`__subclasses__` 是直写的。靶场里这样发会被过滤拒掉，实际要换成 `%c` 那套写法。**
+
 执行 `ls /` 只看到系统目录，`ls /app` 只有一个 `app.py`，`env` 里也没有 flag，`cat /flag` 返回空。
 
 **三步都空，说明 flag 根本不是文件。**
