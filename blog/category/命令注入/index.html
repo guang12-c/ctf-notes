@@ -2267,6 +2267,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3044,6 +3048,36 @@
   
   
     <li class="md-nav__item">
+      <a href="../%E4%BB%BB%E6%84%8F%E6%96%87%E4%BB%B6%E8%AF%BB%E5%8F%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    任意文件读取
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
       <a href="../%E4%BC%9A%E8%AF%9D%E4%BC%AA%E9%80%A0/" class="md-nav__link">
         
   
@@ -3112,6 +3146,36 @@
     
   
     信息收集
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    信息泄露
   
 
     
@@ -3800,11 +3864,11 @@
 <hr />
 <h3 id="_1"><a class="toclink" href="../../myctf-blindgl4g/#_1">题目概述</a></h3>
 <p>跟着提示摸到 <code>get_gl4g.php</code>，页面直接把过滤规则吐了出来：</p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="x">/\b(flag|cat|tac|head|tail|more|less|nl|od|xxd|hexdump|base64|strings|grep|awk|sed|cp|mv|rm|ln|find|xargs|ls|dir|tree|wget|curl|nc|ncat|netcat|telnet|socat|ssh|scp|bash|sh|zsh|dash|php|python3|python|perl|ruby|lua|env|export|declare|eval)\b|[`$(){}&lt;&gt;|&amp;'"]|\\/i</span>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="x">/\b(flag|cat|tac|head|tail|more|less|nl|od|xxd|hexdump|base64|strings|grep|awk|sed|cp|mv|rm|ln|find|xargs|ls|dir|tree|wget|curl|nc|ncat|netcat|telnet|socat|ssh|scp|bash|sh|zsh|dash|php|python3|python|perl|ruby|lua|env|export|declare|eval)\b|[`$(){}&lt;&gt;|&amp;'"]|\\/i</span>
 </span></code></pre></div>
 <p><strong>这条正则把能用的东西几乎都封了：</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>关键词    flag、cat、ls、sh、bash、python、grep、base64……
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>符号      反引号、$、(、)、{、}、&lt;、&gt;、|、&amp;、单双引号、反斜杠
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>关键词    flag、cat、ls、sh、bash、python、grep、base64……
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>符号      反引号、$、(、)、{、}、&lt;、&gt;、|、&amp;、单双引号、反斜杠
 </span></code></pre></div>
 <p><strong>但仔细看，<code>;</code>、<code>?</code>、<code>*</code>、<code>/</code>、<code>=</code>、空格都没在名单里。</strong></p>
 <p><strong>这就是突破口。</strong></p>
@@ -3861,8 +3925,8 @@
 <p><strong>这也意味着：只要让 <code>cat</code> 不以“完整单词”的形式出现，就能绕过去。</strong></p>
 <h4 id="step-2"><a class="toclink" href="../../myctf-blindgl4g/#step-2">Step 2：命令名和文件名都得“变形”</a></h4>
 <p><strong>要执行的两样东西，都在黑名单里：</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>命令 cat        → 被拦
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>参数 /flag      → 里含 flag，被拦
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>命令 cat        → 被拦
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>参数 /flag      → 里含 flag，被拦
 </span></code></pre></div>
 <p><strong>所以思路是：</strong>两个都用通配符拼出来，让它们的字面形式里既没有 <code>cat</code> 也没有 <code>flag</code>。**</p>
 <h4 id="step-3binca-bincat"><a class="toclink" href="../../myctf-blindgl4g/#step-3binca-bincat">Step 3：<code>/bin/ca?</code> 为什么能变成 <code>/bin/cat</code></a></h4>
@@ -3870,28 +3934,28 @@
 <p><strong>所以直接写绝对路径就够了：<code>/bin/cat</code>。</strong></p>
 <p><strong>但这串里含 <code>cat</code>（<code>/bin/cat</code> 结尾就是 cat），照样被 <code>\b</code> 拦。</strong></p>
 <p><strong>那就把最后一个字符换成通配符：</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>/bin/ca?
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>/bin/ca?
 </span></code></pre></div>
 <p><strong>shell 在展开通配符时，会去 <code>/bin</code> 目录里找所有“ca 开头、后面一个字符”的文件。</strong></p>
 <p><strong><code>/bin</code> 下以 <code>ca</code> 开头的只有 <code>cat</code>——所以 <code>?</code> 精准匹配到它。</strong></p>
 <p><strong>而字符串 <code>/bin/ca?</code> 里</strong>没有 <code>cat</code> 这三个连续字符<strong>，正则匹配不到。</strong></p>
 <h4 id="step-4fla-flag"><a class="toclink" href="../../myctf-blindgl4g/#step-4fla-flag">Step 4：<code>/fla?</code> 匹配 <code>/flag</code></a></h4>
 <p><strong>同理，参数里的 <code>flag</code> 也要拆：</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>/fla?
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>/fla?
 </span></code></pre></div>
 <p><strong>文件系统里以 <code>fla</code> 开头的目标文件就是 <code>/flag</code>，<code>?</code> 匹配那个 <code>g</code>。</strong></p>
 <p><strong>字符串里没有 <code>flag</code> 这个完整单词，<code>\b</code> 拦不住。</strong></p>
 <h4 id="step-5"><a class="toclink" href="../../myctf-blindgl4g/#step-5">Step 5：拼起来</a></h4>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>;/bin/ca? /fla?
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>;/bin/ca? /fla?
 </span></code></pre></div>
 <p><strong><code>;</code> 是命令分隔符——前面可以什么都没有（或者接在一个已有参数后面），后面接我们的命令。</strong></p>
 <p><strong>为什么需要 <code>;</code>：</strong>注入点通常在一段已有的 shell 语句里，前面不加分隔符，你写的命令会被当成前一条命令的参数。**</p>
 <p><strong>请求一次，回显里直接看到：</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>[2026-11-20 07:02:14] ;/bin/ca? /fla?
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>MYCTF{7c1f4b02-3e9a-4d57-8ab6-2f0c9e5d1a83}
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>[2026-11-20 07:02:14] ;/bin/ca? /fla?
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>MYCTF{7c1f4b02-3e9a-4d57-8ab6-2f0c9e5d1a83}
 </span></code></pre></div>
 <p><strong>顺便，<code>;id</code> 也能跑：</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>uid=33(www-data) gid=33(www-data) groups=33(www-data)
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>uid=33(www-data) gid=33(www-data) groups=33(www-data)
 </span></code></pre></div>
 <p><strong>说明命令确实执行了，不是回显注入。</strong></p>
 <hr />
@@ -3933,8 +3997,8 @@
 <details class="note">
 <summary>还有其他可用姿势</summary>
 <p><strong><code>echo</code> 不在黑名单里</strong>，可以直接列目录（不需要 <code>ls</code>）：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>;echo /f*
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>;echo /bin/c*
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>;echo /f*
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>;echo /bin/c*
 </span></code></pre></div>
 <p><strong><code>*</code> 也会展开成路径，等于“用 echo 当 ls 用”。</strong></p>
 <p><strong>另外 <code>?</code> 可以连续用：<code>/fla??</code> 表示“fla + 两个字符”。</strong></p>
